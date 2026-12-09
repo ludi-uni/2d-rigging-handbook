@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" role="img" aria-labelledby="title description">
+  <title id="title">接続・遮蔽・メッシュ反転の模式図</title>
+  <desc id="description">接続では二つの部品が境界点を共有する。遮蔽では前景が背後の塗りの上を動く。メッシュでは同じ接続を保っていても、一つの頂点が対辺を越えると三角形の向きが反転する。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#223745"/>
+    </marker>
+  </defs>
+  <rect width="960" height="270" fill="#fbfaf6"/>
+  <g fill="#fff" stroke="#d0d8d3" stroke-width="2">
+    <rect x="10" y="10" width="304" height="250" rx="12"/>
+    <rect x="328" y="10" width="304" height="250" rx="12"/>
+    <rect x="646" y="10" width="304" height="250" rx="12"/>
+  </g>
+  <g font-family="system-ui, 'Yu Gothic', Meiryo, sans-serif" fill="#223745" text-anchor="middle">
+    <g font-size="22" font-weight="700">
+      <text x="162" y="43">A 接続する境界</text>
+      <text x="480" y="43">B 遮蔽する境界</text>
+      <text x="798" y="43">C メッシュの反転</text>
+    </g>
+    <g font-size="18">
+      <text x="162" y="227">共有点で継ぎ目を保つ</text>
+      <text x="480" y="227">前景の縁の下にも塗りが続く</text>
+      <text x="798" y="227">頂点が対辺を越えると反転</text>
+    </g>
+  </g>
+  <g stroke-width="3" stroke-linejoin="round">
+    <path d="M64 86H162V181H64Z" fill="#b2d3c8" stroke="#276659"/>
+    <path d="M162 86H260V181H162Z" fill="#eac5a8" stroke="#8e5840"/>
+    <path d="M162 86V181" stroke="#223745" stroke-dasharray="5 5"/>
+    <g fill="#fff" stroke="#223745">
+      <circle cx="162" cy="86" r="5"/>
+      <circle cx="162" cy="133" r="5"/>
+      <circle cx="162" cy="181" r="5"/>
+    </g>
+
+    <path d="M383 102H577V181H383Z" fill="#eac5a8" stroke="#8e5840"/>
+    <path d="M383 74H577V127C538 155 500 115 468 134C429 157 412 122 383 134Z" fill="#779ba9" stroke="#223745"/>
+    <path d="M383 102H577" fill="none" stroke="#fff" stroke-dasharray="6 6" opacity=".9"/>
+    <path d="M516 161V140" stroke="#223745" fill="none" marker-end="url(#tip)"/>
+
+    <path d="M698 159L798 78L898 159Z" fill="#b2d3c8" stroke="#276659"/>
+    <path d="M698 159L798 195L898 159Z" fill="#f0bcad" stroke="#a64a35" stroke-dasharray="7 4"/>
+    <path d="M698 159H898" stroke="#223745"/>
+    <path d="M798 93V180" stroke="#223745" fill="none" marker-end="url(#tip)"/>
+    <g fill="#fff" stroke="#223745">
+      <circle cx="698" cy="159" r="5"/>
+      <circle cx="898" cy="159" r="5"/>
+      <circle cx="798" cy="78" r="5"/>
+      <circle cx="798" cy="195" r="5"/>
+    </g>
+  </g>
+</svg>
