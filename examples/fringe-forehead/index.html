@@ -1,0 +1,317 @@
+<!doctype html>
+<!--
+SPDX-License-Identifier: MIT
+
+MIT License
+
+Copyright (c) 2026 るでぃ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>前髪と額の境界 | 2Dリギングサンプル</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Yu Gothic UI", sans-serif;
+      color: #172934;
+      background: #f6f4ed;
+      --accent: #12645d;
+      --border: #d9ddd4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1180px, 100%); margin-inline: auto; padding: clamp(16px, 4vw, 48px); }
+    h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.8rem); letter-spacing: -.04em; line-height: 1.25; }
+    h2 { margin: 0; font-size: 1.14rem; }
+    p { line-height: 1.65; }
+    header p { margin: 8px 0 24px; }
+    .controls { display: grid; gap: 15px; background: #fffdf8; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+    .pose-slider { flex: 1 1 230px; display: flex; align-items: center; gap: 10px; }
+    .pose-slider input { flex: 1; min-width: 50px; accent-color: var(--accent); }
+    .pose-slider span { min-width: 3ch; font-variant-numeric: tabular-nums; text-align: right; }
+    fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+    legend { font-size: .84rem; font-weight: 650; margin-bottom: 4px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+    button { font: inherit; color: inherit; background: #fffdf8; border: 1px solid #aab9b4; border-radius: 8px; padding: 6px 11px; cursor: pointer; min-height: 36px; }
+    button:hover { background: #e7f2ed; }
+    button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+    button:focus-visible, input:focus-visible { outline: 3px solid #12645d; outline-offset: 3px; }
+    #playback { min-width: 7.6em; }
+    .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    article { min-width: 0; overflow: hidden; background: #fffdf8; border: 1px solid var(--border); border-radius: 14px; }
+    article h2 { padding: 11px 14px; }
+    article:first-child h2 { color: var(--accent); }
+    article p { margin: 0; padding: 11px 14px 15px; font-size: .89rem; }
+    canvas {
+      display: block; width: 100%; height: auto;
+      background: conic-gradient(#dee2da 25%, #eef0e8 0 50%, #dee2da 0 75%, #eef0e8 0) 0 0 / 20px 20px;
+    }
+    [data-background="dark"] canvas {
+      background: conic-gradient(#303c43 25%, #435259 0 50%, #303c43 0 75%, #435259 0) 0 0 / 20px 20px;
+    }
+    aside { margin-top: 18px; border-left: 3px solid var(--accent); padding: 3px 0 3px 14px; }
+    aside p { margin: 5px 0 0; font-size: .91rem; }
+    @media (max-width: 690px) { .comparison { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main id="sample" data-background="light">
+    <header>
+      <h1>前髪と額の境界</h1>
+      <p>同じ姿勢で3つの合成を比較します。まず中間で境界を見てから、前髪と額を一枚ずつ表示してください。</p>
+    </header>
+
+    <section class="controls" aria-label="比較の操作">
+      <div class="row">
+        <fieldset>
+          <legend>姿勢</legend>
+          <div class="buttons" id="poses">
+            <button type="button" data-pose="0" aria-pressed="false">正面</button>
+            <button type="button" data-pose="50" aria-pressed="true">中間</button>
+            <button type="button" data-pose="100" aria-pressed="false">斜め</button>
+          </div>
+        </fieldset>
+        <div class="pose-slider">
+          <label for="pose">姿勢値</label>
+          <input id="pose" type="range" min="0" max="100" value="50">
+          <span id="pose-value" aria-hidden="true">50</span>
+        </div>
+        <button id="playback" type="button">往復再生</button>
+      </div>
+      <div class="row">
+        <fieldset>
+          <legend>表示するレイヤー</legend>
+          <div class="buttons" id="layers">
+            <button type="button" data-layer="composite" aria-pressed="true">合成</button>
+            <button type="button" data-layer="fringe" aria-pressed="false">前髪のみ</button>
+            <button type="button" data-layer="forehead" aria-pressed="false">額のみ</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>背景</legend>
+          <div class="buttons" id="backgrounds">
+            <button type="button" data-tone="light" aria-pressed="true">明</button>
+            <button type="button" data-tone="dark" aria-pressed="false">暗</button>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="comparison" aria-label="3つの描画結果">
+      <article>
+        <h2 id="normal-title">正常</h2>
+        <canvas width="360" height="248" data-case="normal" role="img" aria-labelledby="normal-title" aria-describedby="normal-note">描画にはCanvas対応のブラウザが必要です。</canvas>
+        <p id="normal-note">前髪の線は一本。背後の額の塗りが前髪の下まで続きます。</p>
+      </article>
+      <article>
+        <h2 id="double-title">二重線</h2>
+        <canvas width="360" height="248" data-case="double" role="img" aria-labelledby="double-title" aria-describedby="double-note">描画にはCanvas対応のブラウザが必要です。</canvas>
+        <p id="double-note">前髪の輪郭をずらして重ねています。前髪だけにしても余分な線が見えます。</p>
+      </article>
+      <article>
+        <h2 id="gap-title">隙間</h2>
+        <canvas width="360" height="248" data-case="gap" role="img" aria-labelledby="gap-title" aria-describedby="gap-note">描画にはCanvas対応のブラウザが必要です。</canvas>
+        <p id="gap-note">額の塗りが前髪に届かず、合成すると市松模様の背景が見えます。</p>
+      </article>
+    </section>
+
+    <aside>
+      <h2>中間で見つける</h2>
+      <p>正面と斜めの端点は3例で一致し、途中だけに差が出ます。姿勢値は0〜100の進み具合です。往復再生は正面から始まり、正面に戻って止まります。</p>
+    </aside>
+    <noscript><p>比較の描画と操作にはJavaScriptを有効にしてください。</p></noscript>
+  </main>
+
+  <script>
+    function boundaryAt(pose, variant) {
+      const edgeY = 104 - 16 * pose;
+      // Both faults peak halfway; the endpoint frames use identical geometry.
+      const middleWeight = 4 * pose * (1 - pose);
+      const foreheadTrim = variant === 'gap' ? 36 * middleWeight : 0;
+      return {
+        edgeY,
+        foreheadY: edgeY - 22 + foreheadTrim,
+        duplicateOffset: variant === 'double' ? 13 * middleWeight : 0,
+      };
+    }
+
+    const roundTripMs = 5000;
+    function roundTripPose(elapsed) {
+      return 1 - Math.abs(1 - 2 * Math.min(elapsed, roundTripMs) / roundTripMs);
+    }
+  </script>
+  <script>
+    const sample = document.querySelector('#sample');
+    const slider = document.querySelector('#pose');
+    const poseValue = document.querySelector('#pose-value');
+    const playback = document.querySelector('#playback');
+    const poseButtons = [...document.querySelectorAll('[data-pose]')];
+    const canvases = [...document.querySelectorAll('canvas[data-case]')].map(canvas => ({
+      canvas, context: canvas.getContext('2d'), variant: canvas.dataset.case,
+    }));
+    let layer = 'composite';
+    let animationFrame = null;
+
+    function traceFringeEdge(context, y, shift) {
+      context.moveTo(64, y - 4);
+      context.bezierCurveTo(89, y + 7, 104, y + 4, 127 + shift, y - 8);
+      context.bezierCurveTo(146 + shift, y - 18, 145 + shift, y + 4, 161 + shift, y + 8);
+      context.bezierCurveTo(181 + shift, y + 15, 197 + shift, y - 12, 226 + shift, y - 1);
+      context.bezierCurveTo(254 + shift, y + 10, 272, y + 14, 296, y - 4);
+    }
+
+    function drawForehead(context, y, pose) {
+      context.beginPath();
+      traceFringeEdge(context, y, 12 * pose);
+      context.bezierCurveTo(299, 162, 273, 208, 223 + 11 * pose, 224);
+      context.quadraticCurveTo(195 + 11 * pose, 239, 161 + 11 * pose, 228);
+      context.bezierCurveTo(108, 215, 61, 170, 64, y - 4);
+      context.fillStyle = '#f5ceb0';
+      context.fill();
+      // The top paint boundary has no ink; the visible contour belongs to the hair.
+      context.beginPath();
+      context.moveTo(296, y - 4);
+      context.bezierCurveTo(299, 162, 273, 208, 223 + 11 * pose, 224);
+      context.quadraticCurveTo(195 + 11 * pose, 239, 161 + 11 * pose, 228);
+      context.bezierCurveTo(108, 215, 61, 170, 64, y - 4);
+      context.strokeStyle = '#9b5451';
+      context.lineWidth = 2.5;
+      context.stroke();
+
+      context.strokeStyle = '#27384d';
+      context.lineWidth = 3.2;
+      context.beginPath();
+      context.moveTo(101 + 16 * pose, 160);
+      context.quadraticCurveTo(121 + 16 * pose, 150, 141 + 16 * pose, 161);
+      context.moveTo(211 + 9 * pose, 161);
+      context.quadraticCurveTo(231 + 9 * pose, 149, 251 + 5 * pose, 158);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(176 + 16 * pose, 199);
+      context.quadraticCurveTo(187 + 16 * pose, 204, 198 + 16 * pose, 198);
+      context.stroke();
+    }
+
+    function drawFringe(context, y, pose, duplicateOffset) {
+      context.beginPath();
+      traceFringeEdge(context, y, 12 * pose);
+      context.bezierCurveTo(303, 49, 273, 17, 220, 16);
+      context.bezierCurveTo(167, 2, 88, 22, 71, 61);
+      context.quadraticCurveTo(63, 76, 64, y - 4);
+      context.closePath();
+      context.fillStyle = '#42677b';
+      context.fill();
+      context.strokeStyle = '#182d43';
+      context.lineWidth = 3.2;
+      context.stroke();
+
+      context.beginPath();
+      context.moveTo(90, 66);
+      context.bezierCurveTo(123, 37, 171 + 8 * pose, 30, 208 + 8 * pose, 35);
+      context.strokeStyle = '#81a9ae';
+      context.lineWidth = 3.5;
+      context.stroke();
+
+      if (duplicateOffset > 0) {
+        context.beginPath();
+        traceFringeEdge(context, y + duplicateOffset, 12 * pose);
+        context.strokeStyle = 'rgba(24, 45, 67, 0.8)';
+        // Fade the duplicate into the main line as the strokes converge.
+        context.globalAlpha = Math.min(1, duplicateOffset / 5);
+        context.lineWidth = 3;
+        context.stroke();
+        context.globalAlpha = 1;
+      }
+    }
+
+    function render(value) {
+      const pose = value / 100;
+      slider.value = value;
+      poseValue.textContent = value;
+      for (const button of poseButtons) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.pose) === value));
+      }
+      for (const { canvas, context, variant } of canvases) {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        const { edgeY, foreheadY, duplicateOffset } = boundaryAt(pose, variant);
+        if (layer !== 'fringe') drawForehead(context, foreheadY, pose);
+        if (layer !== 'forehead') drawFringe(context, edgeY, pose, duplicateOffset);
+      }
+    }
+
+    function pause() {
+      if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+      playback.textContent = '往復再生';
+    }
+
+    for (const button of poseButtons) {
+      button.addEventListener('click', () => {
+        pause();
+        render(Number(button.dataset.pose));
+      });
+    }
+    slider.addEventListener('input', () => {
+      pause();
+      render(slider.valueAsNumber);
+    });
+    function onSelection(group, attribute, select) {
+      const buttons = [...document.querySelectorAll(`#${group} [data-${attribute}]`)];
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+          select(button.dataset[attribute]);
+        });
+      }
+    }
+    onSelection('layers', 'layer', choice => {
+      layer = choice;
+      render(slider.valueAsNumber);
+    });
+    onSelection('backgrounds', 'tone', choice => {
+      sample.dataset.background = choice;
+    });
+    playback.addEventListener('click', () => {
+      if (animationFrame !== null) {
+        pause();
+        return;
+      }
+      const started = performance.now();
+      playback.textContent = '一時停止';
+      render(0);
+      function animate(now) {
+        const elapsed = now - started;
+        render(Math.round(100 * roundTripPose(elapsed)));
+        if (elapsed >= roundTripMs) pause();
+        else animationFrame = requestAnimationFrame(animate);
+      }
+      animationFrame = requestAnimationFrame(animate);
+    });
+
+    render(slider.valueAsNumber);
+  </script>
+</body>
+</html>
