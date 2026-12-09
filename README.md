@@ -2,13 +2,13 @@
 
 2Dキャラクターの立ち絵を動かす制作者向けの日本語ハンドブックです。エディタのボタン操作よりも、どこで絵を分け、何を固定し、どの姿勢で破綻を見つけるかに重点を置いています。
 
-![同じ中間姿勢で正常・二重線・隙間を比較。正常は輪郭が一本。二重線は輪郭が重なり、隙間は市松模様が額と前髪の間に現れる。](assets/fringe-comparison.png)
+![生成原画から作ったオリジナルの2Dモデルが、正面から片側の斜めへ向き、まばたきして正面へ戻る。](assets/generated-girl-turn-blink.gif)
 
-**教材での再現。** 3例とも姿勢値50・同じ倍率と背景。二重線は前髪側の輪郭をずらして重ねた例、隙間は額の塗りが届かない例です。レイヤーを一枚ずつ表示すると原因を切り分けられます。この条件での見分け方を示す図です。 [原寸で見る](assets/fringe-comparison.png) · [教材の手順](examples/fringe-forehead/README.md) · [図の出典と条件](SOURCES.md#figure-sources)
+**正面と斜めの原画から作った2Dモデル。** 顔の対応点に沿って鼻の側面と頬の見え方をつなぎ、正面から斜めへの往復とまばたきを描画しています。カメラ・首・胴体は固定です。 [モデルを開く](examples/generated-girl/index.html) · [原画・パーツと制作手順](examples/generated-girl/README.md)
 
 ## はじめ方
 
-リポジトリのZIPを展開し、[サンプルの index.html](examples/fringe-forehead/index.html)をブラウザで直接開きます。「前髪のみ」と「額のみ」を切り替え、往復再生で端点と中間を比べてください。 [前髪と額の演習](rigging-handbook.md#fringe-forehead-exercise)
+取得したフォルダでHTMLをブラウザから開きます。[生成原画のモデル](examples/generated-girl/index.html)では向きとまばたきを別々に操作できます。[前髪と額の診断教材](examples/fringe-forehead/index.html)では「前髪のみ」と「額のみ」を切り替え、同じ姿勢の正常・二重線・隙間を比較できます。 [静止画で比較](assets/fringe-comparison.png) · [図形モデルの比較GIF](assets/original-fringe-motion.gif) · [前髪と額の演習](rigging-handbook.md#fringe-forehead-exercise)
 
 ## 制作順に読む
 

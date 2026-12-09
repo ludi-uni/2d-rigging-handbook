@@ -34,5 +34,7 @@
 | [正常・二重線・隙間](assets/fringe-comparison.png) | **教材での再現。** 同じCanvasの姿勢値50、合成、同一切り抜き・倍率・市松背景。差の説明を図の下に追加した。 |
 | [姿勢値0〜100のフレーム](assets/fringe-poses.png) | **教材での再現。** 同じCanvasから0・25・50・75・100を採取。切り抜き・倍率・背景を統一。姿勢値は角度測定値でも動画の時刻でもない。 |
 | [レイヤー単体と合成](assets/fringe-layers.png) | **教材での再現。** 同じCanvasの姿勢値50から合成・前髪のみ・額のみを採取。同一切り抜き・倍率・背景。 |
+| [オリジナルモデルの往復GIF](assets/original-fringe-motion.gif) | **教材での再現。** [パーツ分けした自作SVG](examples/fringe-forehead/original-model.svg)の頭・顔・前髪を平面上で動かした36フレーム。左から正常、前髪の輪郭を重ねた例、額側の塗りを欠かせた例。三例は同じ姿勢・倍率・背景で、二つの失敗は中間で強くなるように設定。元実験からのフレーム抽出や実モデルの連続回転の測定には当たらない。 |
+| [生成原画の2DモデルGIF](assets/generated-girl-turn-blink.gif) | **新しい制作教材。** この教材用に生成した[正面版](examples/generated-girl/source.png)と、それを基に描いた[斜め向きの参照](examples/generated-girl/source-oblique.png)を対応点でつないだ。首と胴体を固定し、ブラウザで往復・まばたきを描画。 [素材の来歴と範囲](examples/generated-girl/README.md) |
 | [接続・遮蔽・反転](assets/boundary-and-mesh.svg) | **説明用模式図。** 接続点、隠れた塗り、反転の原理を示すためのベクトル図。個別実験のメッシュや制御点の転写ではない。 |
 | [片腕の反転数](assets/elbow-inversion-counts.png) | **既存の計測値の可視化。** E7のElbow Weight Ablationの56 pxと24 pxの結果を、同じ分母2,576組で描画。 [条件・数値・限界](docs/evidence.md#evidence-e7) |

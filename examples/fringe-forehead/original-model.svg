@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" role="img" aria-labelledby="title description">
+  <title id="title">Original two-dimensional character illustration for the fringe and forehead lesson</title>
+  <desc id="description">A small, original character bust with a separate forehead paint layer, face details, and asymmetric front fringe.</desc>
+
+  <defs>
+    <linearGradient id="hair" x1="45" y1="38" x2="193" y2="131" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#306a73"/>
+      <stop offset="1" stop-color="#193f53"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="72" y1="78" x2="174" y2="197" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3c9a8"/>
+      <stop offset="1" stop-color="#e7a982"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="52" y1="199" x2="192" y2="252" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#456b79"/>
+      <stop offset="1" stop-color="#294c61"/>
+    </linearGradient>
+    <clipPath id="head-outline">
+      <path d="M49 101 C49 62 77 40 119 40 C161 40 190 62 191 102 L187 151 C184 180 158 199 120 203 C82 199 56 180 53 151 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- The neck and shoulders sit behind the separately moving head. -->
+  <path d="M84 183 C92 197 96 204 96 214 L144 214 C143 204 148 194 157 184 Z" fill="#d99776"/>
+  <path d="M94 200 C82 199 68 202 56 211 C45 219 38 235 37 250 H203 C202 232 194 216 181 207 C170 200 156 198 145 200 L139 215 H99 Z" fill="url(#coat)" stroke="#203f50" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M108 214 L120 227 L132 214 M120 227 V249" fill="none" stroke="#c1d7d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M69 229 C82 220 92 218 103 219 M137 219 C151 217 164 222 175 232" fill="none" stroke="#6f9398" stroke-width="2" stroke-linecap="round"/>
+
+  <g id="head">
+    <g id="back-hair" fill="url(#hair)" stroke="#183c4d" stroke-width="3" stroke-linejoin="round">
+      <path d="M49 102 C44 63 68 32 120 28 C170 26 199 63 191 102 L176 90 V75 H64 V93 Z"/>
+      <path d="M50 88 C49 108 47 141 50 157 C53 170 64 182 81 175 L73 144 L69 93 Z"/>
+      <path d="M173 91 L191 86 C193 119 189 148 186 159 C180 174 163 183 152 170 L167 138 Z"/>
+    </g>
+
+    <!-- The skin continues behind the visible fringe contour. -->
+    <g id="forehead">
+      <path d="M49 101 C49 62 77 40 119 40 C161 40 190 62 191 102 L187 151 C184 180 158 199 120 203 C82 199 56 180 53 151 Z" fill="url(#skin)"/>
+    </g>
+
+    <!-- Face details are behind the foreground fringe and remain independently readable. -->
+    <g id="face-detail" clip-path="url(#head-outline)">
+      <path d="M62 131 C75 120 91 120 102 131 C95 143 78 146 64 137 Z" fill="#cf8f78" opacity=".36"/>
+      <path d="M138 131 C150 120 167 121 178 132 L176 137 C162 146 145 143 138 131 Z" fill="#cf8f78" opacity=".36"/>
+      <path d="M72 140 C80 131 92 131 100 140 C93 151 81 152 72 140 Z" fill="#fff3dc"/>
+      <path d="M142 140 C150 131 162 131 170 140 C162 151 150 151 142 140 Z" fill="#fff3dc"/>
+      <path d="M76 140 C82 135 91 135 97 140 C94 150 79 151 76 140 Z" fill="#35828a"/>
+      <path d="M145 140 C151 135 160 135 166 140 C163 150 148 151 145 140 Z" fill="#35828a"/>
+      <circle cx="87" cy="142" r="3.2" fill="#f6dfaf"/>
+      <circle cx="156" cy="142" r="3.2" fill="#f6dfaf"/>
+      <path d="M67 132 C77 124 91 123 102 132 M140 132 C150 124 164 124 175 132" fill="none" stroke="#315568" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M120 140 C118 150 114 160 111 165 C115 168 120 168 125 165" fill="none" stroke="#b97a65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M105 179 C113 174 127 174 135 179 C128 190 112 190 105 179 Z" fill="#a95658"/>
+      <path d="M111 179 C116 182 124 182 129 179" fill="none" stroke="#fff0dc" stroke-width="2" stroke-linecap="round"/>
+      <path d="M102 182 C111 195 129 196 139 181" fill="none" stroke="#ce8b75" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- The front fringe owns its contour; the forehead supplies only the paint beneath it. -->
+    <g id="fringe">
+      <path id="fringe-fill" d="M49 101 C49 61 76 40 119 39 C162 39 190 63 191 101 C176 100 165 88 152 96 C137 105 127 111 113 99 C100 87 89 104 73 105 C62 106 55 102 49 101 Z" fill="url(#hair)" stroke="#183c4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M63 80 C74 61 93 53 114 51" fill="none" stroke="#7eabb0" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      <path d="M77 87 C91 72 102 67 114 65" fill="none" stroke="#628e98" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+      <path d="M136 56 C154 61 166 70 176 84" fill="none" stroke="#527c88" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+      <path id="fringe-edge" d="M49 101 C55 102 62 106 73 105 C89 104 100 87 113 99 C127 111 137 105 152 96 C165 88 176 100 191 101" fill="none" stroke="#183c4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="hair-pin" transform="rotate(-12 164 63)">
+        <path d="M153 57 C162 50 175 52 179 62 C171 70 160 71 153 65 Z" fill="#edbc72" stroke="#945f43" stroke-width="2"/>
+        <path d="M160 61 L174 61 M163 56 L162 67" stroke="#fff1d3" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

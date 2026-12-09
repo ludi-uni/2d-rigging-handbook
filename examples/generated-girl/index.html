@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>オリジナルモデル — 2Dリギング制作ハンドブック</title>
+  <style>
+    :root {
+      font-family: system-ui, "Yu Gothic UI", sans-serif;
+      color: #202d36;
+      background: #f6f4ed;
+      --border: #d5dcd5;
+      --accent: #12645d;
+      --ink-soft: #51636c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1060px, 100%); margin-inline: auto; padding: clamp(16px, 4vw, 38px); }
+    h1 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.3rem); letter-spacing: -.035em; }
+    h2 { font-size: 1rem; margin: 0 0 10px; }
+    .intro { margin: 6px 0 20px; color: var(--ink-soft); line-height: 1.6; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(265px, .72fr); gap: 16px; align-items: start; }
+    .stage, .control-panel { background: #fffdf8; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .stage { min-width: 0; }
+    #rig-canvas { display: block; width: 100%; height: auto; background: conic-gradient(#e2e6df 25%, #f0f1eb 0 50%, #e2e6df 0 75%, #f0f1eb 0) 0 0 / 22px 22px; }
+    .pose-caption { display: flex; justify-content: space-between; gap: 8px; padding: 8px 13px; color: var(--ink-soft); font-size: .88rem; }
+    .control-panel { display: grid; gap: 15px; padding: 17px; }
+    fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+    legend { margin-bottom: 5px; font-weight: 700; }
+    .range-row { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    output { min-width: 4em; color: var(--ink-soft); text-align: right; font-size: .88rem; }
+    .playback { width: 100%; min-height: 44px; border: 0; border-radius: 9px; background: var(--accent); color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    .playback:hover { background: #0c514b; }
+    .playback:focus-visible, input:focus-visible { outline: 3px solid #1f8178; outline-offset: 3px; }
+    #status { min-height: 2.8em; margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.5; }
+    .note { margin-top: 15px; padding: 12px 15px; border-left: 3px solid var(--accent); background: #fffdf8; color: var(--ink-soft); line-height: 1.6; }
+    .note p { margin: 0; }
+    @media (max-width: 690px) { .workspace { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>オリジナルモデル</h1>
+      <p class="intro">正面から斜めを向き、瞬きして正面に戻る小さな2Dリグです。姿勢値は変形の進み具合を示します。</p>
+    </header>
+
+    <div class="workspace">
+      <section class="stage" aria-label="動作プレビュー">
+        <canvas id="rig-canvas" width="480" height="560" aria-label="女の子の上半身2Dモデル。正面から片側の斜め姿勢へ動き、斜めで瞬きをして正面へ戻ります。">
+          Canvasに対応したブラウザが必要です。
+        </canvas>
+        <div class="pose-caption"><span>正面</span><span>片側の斜め</span><span>正面へ復帰</span></div>
+      </section>
+
+      <section class="control-panel" aria-label="モデル操作">
+        <fieldset>
+          <legend><label for="yaw">向き</label></legend>
+          <div class="range-row">
+            <input id="yaw" type="range" min="0" max="100" value="0" aria-label="正面から片側の斜め姿勢まで">
+            <output id="yaw-value" for="yaw">正面</output>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="blink">瞬き</label></legend>
+          <div class="range-row">
+            <input id="blink" type="range" min="0" max="100" value="0" aria-label="目を開くから閉じるまで">
+            <output id="blink-value" for="blink">開眼</output>
+          </div>
+        </fieldset>
+        <button class="playback" id="playback" type="button">正面から再生</button>
+        <p id="status" role="status" aria-live="polite">素材を読み込んでいます。</p>
+      </section>
+    </div>
+
+    <aside class="note">
+      <p>このモデルは1枚の原画を顔・後ろ髪・前髪・目などに分け、画面上で組み直した教材です。動きと可動域はこのモデル用の2D表現です。</p>
+    </aside>
+  </main>
+  <script src="model-data.js"></script>
+  <script src="rig.js"></script>
+</body>
+</html>
